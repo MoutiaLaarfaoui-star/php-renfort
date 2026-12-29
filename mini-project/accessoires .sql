@@ -10,6 +10,6 @@ CREATE TABLE accessoires (
 
 INSERT INTO accessoires (nom, prix_jour, stock) 
 VALUES 
-   (Casque, 1000, 10);
-   (Antivol, 500, 8);
-   ( Siège enfant, 2000, 0)
+   ('Casque', 1000, 10),
+   ('Antivol', 500, 8),
+   ('Siège enfant', 2000, 0);

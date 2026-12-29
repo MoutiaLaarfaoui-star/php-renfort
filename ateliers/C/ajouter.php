@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/ateliers/C/db.php';
@@ -9,6 +10,7 @@ if (isset($_POST['submit'])) {
     $modele = trim($_POST['modele'] ?? '');
     $reference = trim($_POST['reference'] ?? '');
     $prix = trim($_POST['prix'] ?? '');
+    
 
     if ($modele === '' || $reference === '' || $prix === '') {
 
@@ -20,7 +22,22 @@ if (isset($_POST['submit'])) {
 
     } else {
 
-        $sql = "INSERT INTO velos (modele, reference, prix_jour)
+        $sql = "SELECT COUNT(*) from velos where reference = :reference";
+
+        
+
+        $stm = $pdo->prepare($sql);
+
+        $stm->execute([
+            ':reference' => $reference
+        ]);
+        
+        $total = $stm->fetchColumn();
+
+        if ($total > 0) {
+             $erreur = "This reference already exists.";
+        } else {
+            $sql = "INSERT INTO velos (modele, reference, prix_jour)
                 VALUES (:modele, :reference, :prix)";
 
         $stm = $pdo->prepare($sql);
@@ -31,8 +48,12 @@ if (isset($_POST['submit'])) {
             ':prix' => (int)$prix
         ]);
 
-        header("Location: index.php");
+         header("Location: index.php");
         exit;
+
+        }
+
+       
     }
 }
 

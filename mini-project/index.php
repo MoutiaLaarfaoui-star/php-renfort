@@ -46,9 +46,30 @@ function formatnumber($num){
             Gestion du stock
         </div>
     </div>
+    <?php if (!empty($erreurs)): ?>
+
+     <div class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4">
+
+         <div class="mb-3 flex items-center gap-2">
+             <span class="text-red-600">⚠</span>
+             <h3 class="font-bold text-red-800">
+                 Veuillez corriger les erreurs :
+             </h3>
+         </div>
+
+         <ul class="list-inside list-disc space-y-2 text-sm text-red-700">
+             <?php foreach ($erreurs as $erreur): ?>
+                 <li><?= htmlspecialchars($erreur) ?></li>
+             <?php endforeach; ?>
+         </ul>
+
+     </div>
+
+    <?php endif; ?>
 
     <!-- CONTENT -->
     <div class="grid items-start gap-6 lg:grid-cols-[350px_1fr]">
+
 
         <!-- FORM CARD -->
         <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
